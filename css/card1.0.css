@@ -1,0 +1,195 @@
+/* ---------- 核心卡片组件 ---------- */
+.profile-card {
+    width: 100%;
+    background: #FFF8E7;
+    border-radius: 36px;
+    box-shadow: 
+        0 25px 45px -12px rgba(0, 0, 0, 0.25),
+        0 8px 18px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(2px);
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+    overflow: hidden;           /* 保证圆角裁边，更干净 */
+}
+
+
+.profile-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 35px 55px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- 上部：名字区域 ----- */
+.card-header {
+    padding: 1.8rem 1.8rem 1.2rem 1.8rem;
+    text-align: center;
+    border-bottom: 2px solid #f0f4f8;
+}
+
+.card-header .name {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1a2639;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.card-header .light-tag {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #788b9c;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* 可选的小装饰条 (置于名字上方) */
+.card-header::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #b3c7e0, #8aa0bc);
+    border-radius: 4px;
+    margin: 0 auto 16px auto;
+    opacity: 0.4;
+}
+
+/* ----- 中部：图片区域 ----- */
+.card-image {
+    padding: 0 1.8rem 0.2rem 1.8rem;
+    display: flex;
+    justify-content: center;
+}
+
+.image-frame {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;          /* 保持正方形图片区域，自适应宽高 */
+    border-radius: 28px;
+    background: #f4f7fc;
+    box-shadow: 
+        0 15px 25px -10px rgba(0, 0, 0, 0.15),
+        inset 0 -2px 0 rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;               /* 图片严格遵循圆角裁剪 */
+    transition: box-shadow 0.2s;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* 铺满容器，保持比例，智能裁剪 */
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.profile-card:hover .image-frame img {
+    transform: scale(1.02);          /* 极轻微放大，增加互动感 */
+}
+
+/* 图片加载失败时的占位样式 */
+.image-frame img[alt] {
+    font-size: 0.8rem;
+    color: #a3b6cc;
+    background: #eef2f7;
+    object-fit: contain;      /* 如果图片是文字alt，尽量展示文字内容 */
+}
+
+/* ----- 下部：介绍区域 + 标签等细节 ----- */
+.card-footer {
+    padding: 1.5rem 2rem 2.2rem 2rem;
+    border-top: 2px solid #f0f4f8;
+}
+
+.bio {
+    font-size: 1.0rem;
+    line-height: 1.6;
+    color: #2e3b4e;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.card-footer .bio {
+    height: 150px;
+    max-height: 150px;  /* 限制最大高度 */
+    overflow-y: auto;   /* 内容超出时显示滚动条 */
+    padding-right: 10px; /* 为滚动条留出空间 */
+    margin-bottom: 0.8rem;
+    scrollbar-width: thin;  /* 细滚动条 */
+    scrollbar-color: #b3c7e0 #f0f4f8;
+}
+
+.bio strong {
+    font-weight: 600;
+    color: #1e2b3a;
+    background: linear-gradient(145deg, #f9fbfd, #eef3f8);
+    padding: 0.1rem 0.4rem;
+    border-radius: 8px;
+}
+
+/* 装饰性标签组 (小圆标) */
+.meta-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+    color: #5e6f82;
+    font-size: 0.9rem;
+    border-top: 1px dashed #dae2ec;
+    padding-top: 1.3rem;
+}
+
+.meta-details span {
+    background: #f2f6fa;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 450;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 0 2px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* 标签前的图标 (可以自定义内容) */
+.meta-details span::before {
+    content: '';
+    display: inline-block;  /* 或 block，关键！ */
+    width: 20px;            /* 现在可以控制宽度 */
+    height: 20px;           /* 现在可以控制高度 */
+    background-image: url('../images/S_MKBK.png');
+    background-size: cover;  /* 或 contain */
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* 单独设置不同标签前的图标 (示例：第一个相机，第二个星星) */
+/* .meta-details span:first-child::before { content: "📷"; }
+.meta-details span:last-child::before { content: "🌟"; } */
+
+/* 引文样式 (卡片底部小字) */
+.card-footer .bio-quote {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #8a9bb0;
+}
+
+/* 小屏幕适配优化 */
+@media (max-width: 420px) {
+    .profile-card {
+        border-radius: 28px;
+    }
+    .card-header .name {
+        font-size: 1.8rem;
+    }
+    .card-footer {
+        padding: 1.3rem 1.5rem 2rem 1.5rem;
+    }
+}

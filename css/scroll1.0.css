@@ -1,0 +1,118 @@
+/* 1. 滚动容器：负责横向滚动 */
+.card-scroll {
+    max-width: 100%;
+    overflow-x: auto;           /* 关键：水平溢出时显示滚动条 */
+    overflow-y: visible;
+    padding: 1rem 0.5rem 2rem;  /* 上下留空间，避免阴影被切 */
+    margin: 0 auto;
+    
+    /* 滚动条美化 (WebKit) */
+    scrollbar-width: thin;
+    scrollbar-color: #b3c7e0 #eef2f7;
+    
+    /* 平滑滚动 & 触摸增强 */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 自定义滚动条样式 (Chrome/Safari/Edge) */
+.card-scroll::-webkit-scrollbar {
+    height: 8px;                /* 横向滚动条高度 */
+}
+
+.card-scroll::-webkit-scrollbar-track {
+    background: #eef2f7;
+    border-radius: 20px;
+}
+
+.card-scroll::-webkit-scrollbar-thumb {
+    background: #b3c7e0;
+    border-radius: 20px;
+    border: 2px solid #eef2f7;
+}
+
+.card-scroll::-webkit-scrollbar-thumb:hover {
+    background: #8aa0bc;
+}
+
+/* 2. 卡片行：强制一行排列，不换行 */
+.card-row {
+    display: flex;
+    flex-wrap: nowrap;          /* 核心：绝不换行 */
+    gap: 2rem;                  /* 卡片间距 */
+    padding: 0 2rem;            /* 左右留白，让首尾卡片不贴边 */
+    margin: 0 auto;
+}
+
+/* 3. 单个卡片样式 (复用之前的profile-card，添加滚动对齐) */
+.card-row .profile-card {
+    flex: 0 0 auto;              /* 不伸缩，宽度由内容决定 */
+    width: 380px;                /* 固定宽度（可根据需要调整） */
+    max-width: 400px;            /* 保留原卡片最大宽度限制 */
+    margin: 0;
+    scroll-snap-align: start;    /* 可选：滑动时卡片对齐左侧 */
+}
+
+/* ---------- 可选辅助样式 (氛围提示) ---------- */
+
+/* 标题/提示文字 */
+.gallery-hint {
+    max-width: 1200px;
+    margin: 0 auto 1.5rem;
+    padding: 0 0.5rem;
+    color: #2e3b4e;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gallery-hint span {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    color: #1a2639;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* 底部滑动提示 */
+.scroll-hint {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #5e6f82;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.scroll-hint::before {
+    content: '⬅️';
+    font-size: 1.2rem;
+}
+
+.scroll-hint::after {
+    content: '➡️';
+    font-size: 1.2rem;
+}
+
+/* ---------- 响应式适配 ---------- */
+@media (max-width: 700px) {
+    .card-row .profile-card {
+        width: 300px;            /* 小屏时卡片稍小 */
+    }
+    .card-row {
+        gap: 1.5rem;
+        padding: 0 1.5rem;
+    }
+}
+
+/* 右边缘淡出效果 (可选，视觉提示) */
+.card-scroll::after {
+    content: '';
+    flex: 0 0 10px;
+}
